@@ -1,10 +1,36 @@
 [project]
 name = "api"
-version = "0.1.0"
-description = "RukHQ API"
+version = "0.0.0"
+description = "API for RukHQ"
+authors = [{ name = "Cam Ragan" }]
+requires-python = ">=3.13"
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = [
-    "fastapi[standard]>=0.168.3",
-    "sqlmodel>=0.0.51",
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
 ]
+dependencies = [
+    "fastapi[standard]>=0.141.0",
+    "sqlmodel (>=0.0.27,<0.0.28)",
+    "pydantic (>=2.12.0,<3.0.0)",
+    "uvicorn>=0.38.0,<0.39.0",
+    "alembic (>=1.17.2,<2.0.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "pydantic-settings>=2.15.0",
+]
+
+[tool.uv]
+
+[tool.uv.build-backend]
+module-name = ["src"]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest (>=8.4.2,<9.0.0)"
+]
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
