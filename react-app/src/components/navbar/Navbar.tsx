@@ -1,22 +1,21 @@
 import Drawer from '@mui/material/Drawer';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { ViewContext } from '../../context/ViewContext';
 
 import NavMenu from './NavMenu';
 
 import Toolbar from '@mui/material/Toolbar';
 
 import { Box } from '@mui/material';
-import { type NavItem } from './types';
-
-interface SideMenuProps {
-  navItems: NavItem[];
-}
+import navItems from './nav-items';
 
 const MINI_DRAWER_WIDTH = 60;
 const DRAWER_WIDTH = 240;
 
-const Navbar: React.FC<SideMenuProps> = ({ navItems }) => {
+const Navbar: React.FC = () => {
   const [open, setOpen] = useState<boolean>(false);
+  const { isAdminView } = useContext(ViewContext);
+
   return (
     <>
       <Drawer
@@ -49,7 +48,7 @@ const Navbar: React.FC<SideMenuProps> = ({ navItems }) => {
       >
         <Toolbar />
         <Box sx={{ overflow: 'auto', pt: 8 }}>
-          {navItems.map((item) => (
+          {navItems(isAdminView).map((item) => (
             <NavMenu navItem={item} />
           ))}
         </Box>
