@@ -48,8 +48,8 @@ const Navbar: React.FC = () => {
       >
         <Toolbar />
         <Box sx={{ overflow: 'auto', pt: 8 }}>
-          {navItems(isAdminView).map((item) => (
-            <NavMenu navItem={item} />
+          {navItems(isAdminView).map((item, idx: number) => (
+            <NavMenu key={`${item}-${idx}`} navItem={item} />
           ))}
         </Box>
       </Drawer>
