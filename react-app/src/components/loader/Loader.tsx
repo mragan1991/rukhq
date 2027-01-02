@@ -1,40 +1,58 @@
+import { Backdrop, Box, CircularProgress, Typography } from '@mui/material';
 import React from 'react';
 
 interface LoaderProps {
-  size?: 'sm' | 'md' | 'lg';
-  color?: string;
+  /** Optional text displayed beneath the spinner */
+  message?: string;
+  /** Size of the CircularProgress spinner in pixels */
+  size?: number;
+  /** Covers the entire viewport with a dimmed overlay when true */
   fullScreen?: boolean;
-  label?: string;
+  /** Controls visibility when used as a fullScreen Backdrop */
+  open?: boolean;
 }
 
-const sizeClasses = {
-  sm: 'h-4 w-4 border-2',
-  md: 'h-8 w-8 border-4',
-  lg: 'h-12 w-12 border-4',
-};
-
 export const Loader: React.FC<LoaderProps> = ({
-  size = 'md',
-  color = 'border-blue-600',
-  fullScreen = false,
-  label = 'Loading...',
+  message,
+  size = 40,
+  fullScreen = true,
+  open = true,
 }) => {
-  const spinner = (
-    <div role="status" className="inline-flex flex-col items-center gap-2">
-      <div
-        className={`animate-spin rounded-full border-solid border-t-transparent ${sizeClasses[size]} ${color}`}
-      />
-      <span className="sr-only">{label}</span>
-    </div>
+  const content = (
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 2,
+        p: 3,
+        width: '100%',
+        height: fullScreen ? '100%' : 'auto',
+      }}
+    >
+      <CircularProgress size={size} color="inherit" aria-label={message || 'Loading'} />
+      {message && (
+        <Typography variant="body2" color={fullScreen ? 'inherit' : 'text.secondary'}>
+          {message}
+        </Typography>
+      )}
+    </Box>
   );
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 backdrop-blur-sm">
-        {spinner}
-      </div>
+      <Backdrop
+        open={open}
+        sx={{
+          color: '#fff',
+          zIndex: (theme) => theme.zIndex.drawer + 1,
+        }}
+      >
+        {content}
+      </Backdrop>
     );
   }
 
-  return spinner;
+  return content;
 };

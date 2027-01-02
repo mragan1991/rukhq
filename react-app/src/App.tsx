@@ -1,6 +1,7 @@
 import './App.css';
 import AppRouter from './AppRouter';
 import ViewContextProvider from './context/ViewContextProvider';
+
 import './index.css';
 
 import AppThemeProvider from './Theme';
